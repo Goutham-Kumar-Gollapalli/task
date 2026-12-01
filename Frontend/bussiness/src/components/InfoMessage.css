@@ -1,0 +1,7 @@
+.info-message {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}

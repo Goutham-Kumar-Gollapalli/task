@@ -1,0 +1,54 @@
+.verification-steps {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verification-step {
+  flex: 1 1 0;
+  min-width: 108px;
+}
+
+.verification-step__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.verification-step__btn:hover .verification-step__label {
+  color: var(--text);
+}
+
+.verification-step__bar {
+  display: block;
+  height: 2px;
+  margin-bottom: 10px;
+  background: var(--line);
+}
+
+.verification-step--complete .verification-step__bar,
+.verification-step--current .verification-step__bar {
+  background: var(--brown);
+}
+
+.verification-step__label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.verification-step--complete .verification-step__label {
+  color: var(--text);
+}
+
+.verification-step--current .verification-step__label {
+  color: var(--text);
+  font-weight: 600;
+}

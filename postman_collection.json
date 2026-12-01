@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Niyutam Business Registration & Verification API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "userToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "applicationId", "value": "1" },
+    { "key": "documentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register Business User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Aarav Mehta\",\n  \"email\": \"aarav@courtyard.in\",\n  \"password\": \"Password@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav@courtyard.in\",\n  \"password\": \"Password@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login Admin",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@niyutam.local\",\n  \"password\": \"Admin@12345\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 1 - Save Profile (About you)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "url": "{{baseUrl}}/business/profile",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Aarav\",\n  \"lastName\": \"Mehta\",\n  \"email\": \"aarav@courtyard.in\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"jobTitle\": \"Managing Director\",\n  \"country\": \"India\",\n  \"streetAddress\": \"14 Residency Road\",\n  \"city\": \"Bengaluru\",\n  \"postalCode\": \"560025\",\n  \"saveAsDraft\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 2 - Save Business Details",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "url": "{{baseUrl}}/business/details",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"country\": \"India\",\n  \"registrationNumber\": \"U55101KA2021PTC145678\",\n  \"issuingAuthority\": \"Ministry of Corporate Affairs\",\n  \"saveAsDraft\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 3 - Save Business Ownership",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "url": "{{baseUrl}}/business/ownership",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"legalEntityName\": \"Courtyard Heritage Houses Pvt Ltd\",\n  \"entityType\": \"Private Limited Company (Pvt Ltd)\",\n  \"ownershipStructure\": \"Single Founder / Sole Owner (100%)\",\n  \"taxIdentificationNumber\": \"AABCC1234D\",\n  \"beneficialOwners\": [\n    {\n      \"fullName\": \"Aarav Mehta\",\n      \"roleOrTitle\": \"Director\",\n      \"ownershipPercentage\": 100,\n      \"email\": \"aarav@courtyard.in\"\n    }\n  ],\n  \"saveAsDraft\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 4 - Save Business Representative",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "url": "{{baseUrl}}/business/representative",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sameAsProfile\": true,\n  \"fullName\": \"Aarav Mehta\",\n  \"email\": \"aarav@courtyard.in\",\n  \"phoneNumber\": \"+91 9876543210\",\n  \"identityDocumentType\": \"Passport\",\n  \"identityDocumentNumber\": \"Z9988776\",\n  \"saveAsDraft\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 5a - Add Business Location",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "url": "{{baseUrl}}/business/locations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"locationName\": \"Bengaluru HQ\",\n  \"locationType\": \"HEADQUARTERS\",\n  \"country\": \"India\",\n  \"stateProvince\": \"Karnataka\",\n  \"city\": \"Bengaluru\",\n  \"streetAddress\": \"14 Residency Road\",\n  \"postalCode\": \"560025\",\n  \"primaryLocation\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Step 9 - Submit for Verification",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "url": "{{baseUrl}}/verification/submit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"termsAccepted\": true,\n  \"declarationName\": \"Aarav Mehta\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - List Applications",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/applications?status=SUBMITTED"
+      }
+    },
+    {
+      "name": "Admin - Approve Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/admin/applications/{{applicationId}}/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"remarks\": \"Verified against official registry.\"\n}"
+        }
+      }
+    }
+  ]
+}

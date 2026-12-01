@@ -1,0 +1,69 @@
+.help-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(36, 28, 22, 0.45);
+}
+
+.help-modal__panel {
+  width: min(520px, 100%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.help-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.help-modal__header h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+}
+
+.help-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.help-modal__desc {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.help-modal__list {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.help-modal__list li + li {
+  margin-top: 8px;
+}
+
+.help-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}

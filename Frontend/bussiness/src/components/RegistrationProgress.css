@@ -1,0 +1,18 @@
+.registration-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.registration-progress__ring {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.registration-progress__label {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
