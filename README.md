@@ -135,3 +135,5 @@ Open `http://localhost:5173`. Vite proxies `/api` requests to `http://localhost:
 
 ### 4. Postman Testing
 Import `postman_collection.json` into Postman, run `Auth - Register Business User` (or `Auth - Login Admin` with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`), and set `{{userToken}}` / `{{adminToken}}` to exercise every protected endpoint.
+#   t a s k  
+ 
